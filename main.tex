@@ -1,0 +1,326 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\Rea}{Re}
+
+\title[Circle saturation and a counting obstruction for planar distinct distances]{Circle saturation and a counting obstruction\\for planar distinct distances}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Edmond J. Safra Campus, Givat Ram, Jerusalem 9190401, Israel}
+\email{yspennstate@gmail.com}
+
+\date{December 1, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Szemer\'edi's conjecture predicts that every planar set of $n$ points with no three collinear determines at least $\lfloor n/2 \rfloor$ distinct distances. We analyze circular subsets that saturate the distance budget. For every $s \ge 2$, any nonconcyclic general-position set with $s$ distinct distances places at most $2s - 1$ points on any single circle, attained for every $s$ by a regular $(2s - 1)$-gon together with its center. The proof gives an exact classification of all points compatible with an extremal even circular set via a polynomial identity and two squared-distance moments, implying Szemer\'edi's conjecture whenever $n - 2$ points (or $n - 3$ for odd $n$) are concyclic. Independently, affine spaces over $\F_4$ supply finite metrics on $n = 4^h$ points that saturate every basewise isosceles bound with only $(n - 1)/3$ distances, exposing an exact barrier to purely isosceles-counting relaxations.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a finite planar set $P \subset \R^2$, let
+\[
+\D(P) = \{\card{p - q} : p, q \in P,\; p \neq q\}, \qquad
+d(P) = \card{\D(P)}, \qquad
+\E(P) = \{\card{p - q}^2 : p, q \in P,\; p \neq q\}.
+\]
+Throughout, \emph{general position} means only that no three points of $P$ are collinear; four or more points may lie on a circle. Szemer\'edi's conjecture asks whether every $n$-point general-position set satisfies $d(P) \ge \lfloor n/2 \rfloor$, equivalently whether every general-position set with $s$ distinct distances has at most $2s + 1$ points. The regular $n$-gon achieves equality, with strictly increasing chord lengths $2R\sin(\pi j/n)$ for $1 \le j \le \lfloor n/2 \rfloor$.
+
+Altman~\cite{Altman} proved the conjecture for sets in convex position; Sheffer's survey~\cite{Sheffer} reviews the classical $\lceil (n - 1)/3 \rceil$ isosceles-counting bound and open status. Recently, \'Agoston and Bhowmick~\cite{AB} proved $d(P) \ge \lfloor n/3 \rfloor + 1$ for $n \ge 4$, and Bhowmick~\cite{Bhowmick} reported a linear-coefficient improvement above $1/3$. For points confined to a single circle, Momihara and Shinohara~\cite{MS} classified few-distance subsets in generality.
+
+Using the notation summarized in Table~\ref{tab:notation}, we prove two self-contained structural results clarifying the circle-saturation boundary and the limits of basewise isosceles counting:
+\begin{enumerate}
+\item \emph{Compatible-point classification and sharp circle occupancy} (Sections~\ref{sec:circle}--\ref{sec:occ}): after giving an elementary polynomial proof of even circular saturation (Lemma~\ref{lem:rigidity}), we classify every point in $\C \setminus C$ whose squared distances to an extremal $2s$-point circular set $C$ stay inside $\E(C)$ (Theorem~\ref{thm:extension}). Deductions include the sharp nonconcyclic circle-occupancy bound $2s - 1$ (Theorem~\ref{thm:occupancy}) and Szemer\'edi's conjecture whenever a circle contains $n - 2$ points, or $n - 3$ points for odd $n$ (Corollary~\ref{cor:near}).
+\item \emph{Exact barrier to the basewise isosceles relaxation} (Section~\ref{sec:obstruction}): over $\F_4^h$, we construct finite metrics on $n = 4^h$ points with $s = (n - 1)/3$ distances satisfying strict triangle inequalities and achieving the maximum possible two equidistant apices for every unordered base (Theorem~\ref{thm:metric}), proving that those axioms alone cannot force any asymptotic constant above $1/3$.
+\end{enumerate}
+
+Intuitively, placing $2s$ points of an $s$-distance set on a single circle exhausts the entire distance budget so tightly that every external point must reflect $C$ onto itself with every distance occurring twice; comparing the first and second squared-distance moments then eliminates every off-circle candidate except the center of a regular $6k$-gon, which general position forbids. Szemer\'edi's conjecture itself remains open in general.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Principal notation used throughout the paper.}
+\label{tab:notation}
+\begin{tabular}{@{}p{.19\textwidth}p{.74\textwidth}@{}}
+\toprule
+Symbol & Meaning \\ \midrule
+$P, \D(P), d(P)$ & Finite planar point set, its set of positive distances, and $d(P) = \card{\D(P)}$. \\
+$\E(P), q_1,\dots,q_s$ & Set of positive squared distances of $P$ and its distinct elements. \\
+$C, N, \mathcal{A}(C)$ & Circular subset of size $N = 2s$ on $\card{z} = 1$, and its set of compatible points~\eqref{eq:compat}. \\
+$F(w), Q(w)$ & Distance polynomial $\prod_{j=1}^s (w^2 - (2 - q_j)w + 1)$ and monic root polynomial $\prod_{z \in C}(w - z)$. \\
+$r_{p,j}, T$ & Number of points at distance class $j$ from $p$, and apex-specified isosceles count $\sum_{p,j}\binom{r_{p,j}}{2}$. \\
+$\F_4, V, \rho$ & Four-element field, vector space $V = \F_4^h$ ($n = 4^h$), and affine metric on $V$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Saturation on a circle}\label{sec:circle}
+
+Identify $\R^2$ with $\C$ and normalize any circle to the unit circle $\card{z} = 1$. Any point of a $k$-point subset $C$ of $\card{z} = 1$ meets each circle centered at it in at most two points, so
+\begin{equation}\label{eq:pinned-circle}
+d(C) \ge \left\lceil \frac{k - 1}{2} \right\rceil = \left\lfloor \frac{k}{2} \right\rfloor.
+\end{equation}
+
+The following circular characterization is a special case of Momihara and Shinohara~\cite{MS}; we include a short polynomial proof to keep the subsequent extension classification self-contained.
+
+\begin{lemma}[Even circular saturation]\label{lem:rigidity}
+Let $s \ge 2$ and let $C$ consist of $N = 2s$ points on the unit circle with $d(C) \le s$. Then $C$ is either a regular $N$-gon or a regular $(N + 1)$-gon with one vertex removed.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:pinned-circle}, $d(C) = s$. Let $q_1, \dots, q_s \in (0, 4]$ be the distinct elements of $\E(C)$, and define
+\[
+F(w) = \prod_{j=1}^s \bigl(w^2 - (2 - q_j) w + 1\bigr) = \sum_{j=0}^N f_j w^j,
+\qquad
+Q(w) = \prod_{z \in C} (w - z).
+\]
+Both the leading and constant coefficients of $F$ equal $1$. For distinct $u, z \in C$, $\card{u - z}^2 = 2 - u/z - z/u \in \{q_1, \dots, q_s\}$ implies $F(u/z) = 0$. Because the $N - 1$ points of $C \setminus \{z\}$ are distinct roots of the monic degree-$N$ polynomial $z^N F(w/z)$, there exists a unique complex number $b_z$ such that
+\begin{equation}\label{eq:rigid-poly}
+z^N F(w/z) = (w - b_z) \frac{Q(w)}{w - z}.
+\end{equation}
+Let $Q_0 = Q(0) \neq 0$ and let $Q_{N-1}$ be the coefficient of $w^{N-1}$ in $Q$. Comparing the constant terms and the $w^{N-1}$ coefficients in~\eqref{eq:rigid-poly} yields
+\begin{equation}\label{eq:affine}
+b_z Q_0 = z^{N+1}, \qquad b_z = A + B z, \qquad A := Q_{N-1},\quad B := 1 - f_{N-1}.
+\end{equation}
+Since $\card{Q_0} = 1$, we have $\card{A + B z} = \card{b_z} = 1$ for every $z \in C$. If $\overline{A} B \neq 0$, the equation $2\Rea(\overline{A} B z) = 1 - \card{A}^2 - \card{B}^2$ defines a line meeting the unit circle in at most two points, contradicting $N \ge 4$. Hence $A = 0$ or $B = 0$ (not both, as $\card{b_z} = 1$). If $A = 0$,~\eqref{eq:affine} gives $z^N = B Q_0$ for all $z \in C$, making $C$ a regular $N$-gon; if $B = 0$,~\eqref{eq:affine} gives $z^{N+1} = A Q_0$ for all $z \in C$, making $C$ a regular $(N + 1)$-gon minus one vertex.
+\end{proof}
+
+\begin{lemma}[Squared-chord moments]\label{lem:moments}
+Let $N = 2s \ge 4$. The $s$ distinct squared chord lengths $q_1, \dots, q_s$ of a unit-circumradius regular $N$-gon satisfy
+\begin{equation}\label{eq:even-moments}
+\sum_{j=1}^s q_j = N + 2, \qquad \sum_{j=1}^s q_j^2 = 3N + 8.
+\end{equation}
+For a unit-circumradius regular $(N + 1)$-gon (and likewise after deleting one vertex), they satisfy
+\begin{equation}\label{eq:odd-moments}
+\sum_{j=1}^s q_j = N + 1, \qquad \sum_{j=1}^s q_j^2 = 3(N + 1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a regular $M$-gon ($M \ge 3$), let $c_j = \cos(2\pi j/M)$, so $q_j = 2 - 2 c_j$. Summing roots of unity gives $\sum_{j=0}^{M-1} c_j = 0$ and $\sum_{j=0}^{M-1} c_j^2 = M/2$. Pairing $j$ with $M - j$ yields $\sum_{j=1}^s c_j = -1$ and $\sum_{j=1}^s c_j^2 = N/4$ when $M = N$ (retaining $j = s$ with $c_s = -1$), and $\sum_{j=1}^s c_j = -1/2$ and $\sum_{j=1}^s c_j^2 = (N - 1)/4$ when $M = N + 1$. Substituting into $q_j = 2 - 2c_j$ and $q_j^2 = 4 - 8c_j + 4c_j^2$ gives~\eqref{eq:even-moments} and~\eqref{eq:odd-moments}. Deleting one vertex of a regular $(N + 1)$-gon leaves $N$ points on the circle, so~\eqref{eq:pinned-circle} preserves all $s$ distances.
+\end{proof}
+
+\begin{theorem}[Exact compatible-point classification]\label{thm:extension}
+Let $C$ on the unit circle satisfy Lemma~\ref{lem:rigidity} with $N = 2s \ge 4$, and define its set of compatible points by
+\begin{equation}\label{eq:compat}
+\mathcal{A}(C) = \{a \in \C \setminus C : \card{a - z}^2 \in \E(C) \text{ for all } z \in C\}.
+\end{equation}
+If $C$ is a regular $N$-gon with center $O$, then $\mathcal{A}(C) = \{O\}$ when $6 \mid N$ and $\mathcal{A}(C) = \varnothing$ when $6 \nmid N$. If $C$ is a regular $(N + 1)$-gon with one vertex $v$ removed, then $\mathcal{A}(C) = \{v\}$.
+\end{theorem}
+
+\begin{proof}
+Take $O = 0$ and first suppose $a \in \mathcal{A}(C) \setminus \{0\}$. Because any circle centered at $a \neq 0$ meets $\card{z} = 1$ in at most two points and $\card{C} = 2s = 2\card{\E(C)}$, every squared distance $q_j \in \E(C)$ occurs exactly twice as $\card{a - z}^2$ ($z \in C$). Hence
+\begin{equation}\label{eq:two-moments}
+\sum_{z \in C} \card{a - z}^2 = 2 \sum_{j=1}^s q_j, \qquad
+\sum_{z \in C} \card{a - z}^4 = 2 \sum_{j=1}^s q_j^2,
+\end{equation}
+and reflection across the line through $0$ and $a$ swaps each equal-distance pair, thereby preserving $C$ without fixing any point of $C$.
+
+\emph{Case 1: Regular $N$-gon.} Set $u = \card{a}^2 > 0$. Since $\sum_{z \in C} z = \sum_{z \in C} z^2 = 0$, we have $\sum_{z \in C} \Rea(\overline{a} z) = 0$ and $\sum_{z \in C} \Rea(\overline{a} z)^2 = N u / 2$. Expanding $\card{a - z}^2 = 1 + u - 2\Rea(\overline{a} z)$ yields
+\[
+\sum_{z \in C} \card{a - z}^2 = N(1 + u), \qquad
+\sum_{z \in C} \card{a - z}^4 = N\bigl((1 + u)^2 + 2 u\bigr).
+\]
+Comparing the first moment with~\eqref{eq:even-moments} forces $u = 1 + 4/N$, at which the second-moment excess is
+\begin{equation}\label{eq:even-residual}
+N\bigl((1 + u)^2 + 2u\bigr) - 2(3N + 8) = 8 + \frac{16}{N} > 0,
+\end{equation}
+contradicting~\eqref{eq:two-moments}. Thus $\mathcal{A}(C) \subseteq \{0\}$. Meanwhile, $0 \in \mathcal{A}(C)$ if and only if $1 \in \E(C)$, i.e.\ $2\sin(\pi j/N) = 1$ for some $1 \le j \le N/2$, which holds precisely when $j = N/6$, i.e.\ $6 \mid N$.
+
+\emph{Case 2: Deleted regular $(N + 1)$-gon.} Rotate so the missing vertex is $v = 1$. Then $\sum_{z \in C} z = -1$, so the centroid $-1/N$ is nonzero and must lie on the reflection axis through $0$ and $a$; thus $a = t \in \R \setminus \{0\}$. Writing $x_z = \Rea(z)$, deleting $1$ from the full $(N + 1)$-gon gives $\sum_{z \in C} x_z = -1$ and $\sum_{z \in C} x_z^2 = (N - 1)/2$. The first moment in~\eqref{eq:two-moments} reads
+\[
+N(1 + t^2) + 2t = 2(N + 1) \iff (t - 1)(N t + N + 2) = 0.
+\]
+The root $t = 1$ is the missing vertex $v \in \mathcal{A}(C)$. At the other root $t = -(N + 2)/N$, the fourth-power sum $N(1 + t^2)^2 + 4t(1 + t^2) + 2(N - 1)t^2$ exceeds the required value $6(N + 1)$ by
+\begin{equation}\label{eq:odd-residual}
+\frac{8(N - 2)(N + 1)^2}{N^3} > 0,
+\end{equation}
+ruling out $t = -(N + 2)/N$. Finally, $0 \in \mathcal{A}(C)$ would require $6 \mid (N + 1)$, impossible because $N + 1$ is odd.
+\end{proof}
+
+\section{Sharp circle occupancy and near-circular sets}\label{sec:occ}
+
+\begin{theorem}[Sharp circle-occupancy bound]\label{thm:occupancy}
+Let $P \subset \R^2$ be a nonconcyclic general-position set with $d(P) = s \ge 2$. Every circle contains at most $2s - 1$ points of $P$, and this bound is attained for every integer $s \ge 2$.
+\end{theorem}
+
+\begin{proof}
+Suppose a circle contains at least $2s$ points of $P$, and pick a $2s$-point subset $C$ on that circle. By~\eqref{eq:pinned-circle}, $\E(C) = \E(P)$, so Lemma~\ref{lem:rigidity} and Theorem~\ref{thm:extension} apply to every point of $P \setminus C$. If $C$ is a regular $2s$-gon, the only possible element of $\mathcal{A}(C)$ is its center $O$, which is collinear with every antipodal pair of $C$ and hence forbidden by general position. If $C$ is a deleted regular $(2s + 1)$-gon, the only point in $\mathcal{A}(C)$ is the missing vertex on the same circle, forcing $P$ to be concyclic. Both cases yield a contradiction.
+
+For sharpness, take $M = 2s - 1$ and let $P$ consist of the vertices of a unit-circumradius regular $M$-gon together with its center $O$. The polygon determines $(M - 1)/2 = s - 1$ chord lengths, none of which equals $1$ (since $M$ is odd, $6 \nmid M$), so adding $O$ introduces exactly one new distance ($1$), giving $d(P) = s$. Because $M$ is odd, no two polygon vertices are antipodal, so no line through $O$ contains two polygon vertices; hence $P$ is in general position, nonconcyclic, and places $2s - 1$ points on the unit circle.
+\end{proof}
+
+\begin{corollary}[Near-circular general-position sets]\label{cor:near}
+If a nonconcyclic general-position set $P \subset \R^2$ places $k \ge 3$ points on a circle, then $d(P) \ge \lfloor k/2 \rfloor + 1$. Consequently, Szemer\'edi's conjecture $d(P) \ge \lfloor n/2 \rfloor$ holds whenever some circle contains at least $n - 2$ points of $P$, and for odd $n$ whenever some circle contains at least $n - 3$ points.
+\end{corollary}
+
+\begin{proof}
+A nonconcyclic set with $k \ge 3$ concyclic points has $n \ge 4$ points and hence $s = d(P) \ge 2$ (four planar points cannot be pairwise equidistant; see the Gram determinant in Section~\ref{sec:obstruction}). Theorem~\ref{thm:occupancy} gives $k \le 2s - 1$, i.e.\ $s \ge \lfloor k/2 \rfloor + 1$. Substituting $k = n - 2$ (and $k = n - 3$ for odd $n$) yields $\lfloor n/2 \rfloor$; cases with $k < 3$ have $n \le 5$ and follow directly from $d(P) \ge 2$ for $n \ge 4$.
+\end{proof}
+
+\begin{remark}
+The sharp nonconcyclic sets of Theorem~\ref{thm:occupancy} have $n = 2s$ points, achieve $d(P) = \lfloor n/2 \rfloor$, and place the center strictly inside the convex hull of the polygon; thus equality in Szemer\'edi's conjecture does not force convex position or concyclicity.
+\end{remark}
+
+\section{An exact obstruction to basewise isosceles counting}\label{sec:obstruction}
+
+For each point $p \in P$ and distance class $j \in \{1, \dots, s\}$, let $r_{p,j}$ count points of $P \setminus \{p\}$ at distance $j$ from $p$, and let $T = \sum_{p,j} \binom{r_{p,j}}{2}$ count apex-specified isosceles triangles. Because general position allows at most two points on the perpendicular bisector of any unordered base $\{a, b\}$, we have
+\begin{equation}\label{eq:classical}
+\sum_{j=1}^s r_{p,j} = n - 1, \qquad T = \sum_{p,j} \binom{r_{p,j}}{2} \le n(n - 1).
+\end{equation}
+Applying Cauchy--Schwarz gives $n(n - 1)^2 / s \le \sum_{p,j} r_{p,j}^2 = 2T + n(n - 1) \le 3n(n - 1)$, recovering the classical bound $s \ge (n - 1)/3$. More sharply, convex integer balancing immediately yields the discrete version:
+
+\begin{proposition}[Discrete balancing bound]\label{prop:integer}
+Writing $n - 1 = q s + r$ with $0 \le r < s$, condition~\eqref{eq:classical} implies $s\binom{q}{2} + r q \le n - 1$.
+\end{proposition}
+
+\begin{proof}
+Among $s$ nonnegative integers summing to $n - 1$, replacing $(a, b)$ with $(a - 1, b + 1)$ whenever $a \ge b + 2$ reduces $\sum \binom{x_j}{2}$ by $a - b - 1 > 0$. Hence the minimum is attained with $s - r$ entries equal to $q$ and $r$ equal to $q + 1$, giving $s\binom{q}{2} + r q$ at each apex. Summing over all $n$ apices and dividing by $n$ proves the inequality.
+\end{proof}
+
+\begin{theorem}[Affine metric obstruction]\label{thm:metric}
+For every integer $h \ge 1$, there exists a finite metric space $(V, \rho)$ on $n = 4^h$ points determining exactly $s = (n - 1)/3$ distinct positive distances such that:
+\begin{enumerate}
+\item every point has exactly $3$ neighbors in each distance class;
+\item every unordered base $\{a, b\}$ has exactly $2$ equidistant apices;
+\item every nondegenerate triangle satisfies the strict triangle inequality;
+\item $(V, \rho)$ admits no isometric embedding into $\R^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\F_4 = \F_2[\omega]/(\omega^2 + \omega + 1)$ and $V = \F_4^h$. Partition $V \setminus \{0\}$ into its $s = (4^h - 1)/3$ one-dimensional linear subspaces $L_1, \dots, L_s$ (each of size $3$ and closed under negation), and assign distinct rational lengths $\lambda_j = 1 + j/(s + 1) \in (1, 2)$. Define $\rho(a, b) = \lambda_j$ when $a - b \in L_j$ and $\rho(a, a) = 0$. Positivity and symmetry are immediate, and for any three distinct points $\lambda_i + \lambda_j > 2 > \lambda_k$, giving strict triangle inequalities.
+
+For each $p \in V$ and line $L_j$, the three points of $(p + L_j) \setminus \{p\}$ are precisely the neighbors of $p$ at distance $\lambda_j$. Given distinct $a, b \in V$, an apex $p \notin \{a, b\}$ satisfies $\rho(p, a) = \rho(p, b)$ if and only if $a - p$ and $b - p$ lie in a common $1$-dimensional subspace $L$, which forces $a - b = (a - p) - (b - p) \in L$; thus $L$ is uniquely determined by $a - b$, and the equidistant apices are precisely the other two points of the four-point affine line $a + L$. In particular, $T = n s \binom{3}{2} = n(n - 1)$ and Proposition~\ref{prop:integer} holds with equality ($q = 3, r = 0$).
+
+Finally, every affine line in $V$ is a $4$-point equilateral metric of side length $\lambda > 0$. If it embedded isometrically into $\R^2$, the three edge vectors from one vertex to the other three would have Gram matrix
+\[
+G = \frac{\lambda^2}{2}\begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}, \qquad \det G = \frac{\lambda^6}{2} > 0,
+\]
+contradicting linear dependence of three vectors in $\R^2$.
+\end{proof}
+
+Theorem~\ref{thm:metric} shows that metric axioms, distance-class multiplicities, and the bound of at most two equidistant apices per base cannot alone force any asymptotic constant exceeding $1/3$. Overcoming this barrier requires additional planar Euclidean geometry (such as the $3 \times 3$ Gram-determinant rank obstruction or diameter constraints~\cite{AB}).
+
+\section{Exact computational verification}\label{sec:verify}
+
+The archived standard-library Python script \texttt{verify.py} (zero floating-point tolerances, exact rational and cyclotomic arithmetic in $\mathbb{Q}[z]/(\Phi_M(z))$) independently checks all finite instances and identities summarized in Table~\ref{tab:verify}: the three rational Laurent identities~\eqref{eq:even-residual}--\eqref{eq:odd-residual} and the factored first-moment equation; all $22$ extremal circle types for $2 \le s \le 12$; all $64{,}839$ even subsets of size at least $4$ in regular $M$-gons for $3 \le M \le 16$ (identifying all $119$ extremal cyclic subsets); all $12$ sharp polygon-with-center witnesses for odd $3 \le M \le 25$; all $\F_4^h$ affine metrics for $h = 1, 2, 3$ (up to $64$ points and $21$ distances); and all $65$ integer balancing cases for $0 \le m \le 12$ and $1 \le d \le 5$, together with negative rejection tests.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of exact finite verification checks reproduced by \texttt{verify.py}.}
+\label{tab:verify}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Exact verification check & Cases \\ \midrule
+Symbolic polynomial identities & 3 \\
+Extremal circle configurations ($2 \le s \le 12$) & 22 \\
+Cyclic subsets inspected ($3 \le M \le 16$) & 64,839 \\
+Extremal cyclic subsets classified & 119 \\
+Polygon-with-center witnesses (odd $3 \le M \le 25$) & 12 \\
+Affine $\F_4^h$ metric models ($h = 1, 2, 3$) & 3 \\
+Integer balancing cases ($0 \le m \le 12$, $1 \le d \le 5$) & 65 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgements and funding}
+
+This paper builds on Szemer\'edi's general-position distinct-distance problem reviewed by A.~Sheffer~\cite{Sheffer}, the convex-position theorem of E.~Altman~\cite{Altman}, the circular distance-set classification of K.~Momihara and M.~Shinohara~\cite{MS}, and the recent improvements of P.~\'Agoston and K.~Bhowmick~\cite{AB,Bhowmick}. While the classical $1/3$ bound, convex-position theorem, and general circular classification are prior work~\cite{Altman,Sheffer,MS}, the self-contained moment classification of compatible points (Theorem~\ref{thm:extension}), the sharp nonconcyclic circle-occupancy bound $2s - 1$ and near-circular consequences (Theorem~\ref{thm:occupancy} and Corollary~\ref{cor:near}), and the $\F_4^h$ basewise-isosceles metric obstruction (Theorem~\ref{thm:metric}) are new contributions of this work. Research, literature verification, and computational checks were carried out by multiple AI agents, including OpenAI Codex, Anthropic Claude, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/circle-saturation-distinct-distances}
+archive the LaTeX source, exact JSON certificate, and standalone Python verification script (\texttt{verify.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{Altman,Sheffer,MS}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 8 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample construction on small and boundary cases (such as the $s = 1$ boundary, the forbidden regular hexagon with center, the spurious first-moment root $t = -(N+2)/N$, and the $\F_4^h$ non-embeddable affine metrics), and exact cyclotomic/rational verification scripts (\texttt{verify.py}); fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled mathematical auditing, exposition rewriting, notation checks, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate claims (such as claiming that $1/3$ is the best reported constant or overstating the counting obstruction as a planar counterexample) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources~\cite{Altman,Sheffer,MS} and~\cite{AB,Bhowmick}, verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed the standalone Python verification script (\texttt{verify.py}) using exact rational and cyclotomic arithmetic (zero floating-point tolerances) across 64839 cases of even cyclic subsets ($3 \le M \le 16$), 22 cases of extremal circle configurations ($2 \le s \le 12$), 12 cases of polygon-with-center witnesses, 3 cases of $\F_4^h$ metric models ($h \le 3$), and 65 cases of integer balancing, re-deriving load-bearing constants from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All finite checks serve strictly as numerical evidence and implementation validation and not as a proof of infinite statements. The LaTeX manuscript, tables, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open problems remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{Altman}
+E.~Altman,
+\emph{On a problem of P.~Erd\H{o}s},
+Amer. Math. Monthly \textbf{70} (1963), 148--157,
+\href{https://doi.org/10.1080/00029890.1963.11990057}{doi:10.1080/00029890.1963.11990057}.
+
+\bibitem{Sheffer}
+A.~Sheffer,
+\emph{Distinct distances: open problems and current bounds},
+arXiv:1406.1949v3, 2018.
+
+\bibitem{MS}
+K.~Momihara and M.~Shinohara,
+\emph{Distance sets on circles},
+Amer. Math. Monthly \textbf{124} (2017), 241--254,
+\href{https://doi.org/10.4169/amer.math.monthly.124.3.241}{doi:10.4169/amer.math.monthly.124.3.241}.
+
+\bibitem{AB}
+P.~\'Agoston and K.~Bhowmick,
+\emph{A refinement of Szemer\'edi's distinct-distance bound for points in general position},
+arXiv:2611.25148v1, 2026.
+
+\bibitem{Bhowmick}
+K.~Bhowmick,
+\emph{A linear improvement of Szemer\'edi's $n/3$ bound for distinct distances},
+HAL preprint hal-05864246, 2026,
+\url{https://hal.science/hal-05864246}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}

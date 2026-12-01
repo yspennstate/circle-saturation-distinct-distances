@@ -1,0 +1,203 @@
+{
+  "balancing_cases": 65,
+  "circle_cases": [
+    {
+      "circle_points": 4,
+      "s": 2,
+      "type": "even"
+    },
+    {
+      "circle_points": 4,
+      "s": 2,
+      "type": "deleted_odd"
+    },
+    {
+      "circle_points": 6,
+      "s": 3,
+      "type": "even"
+    },
+    {
+      "circle_points": 6,
+      "s": 3,
+      "type": "deleted_odd"
+    },
+    {
+      "circle_points": 8,
+      "s": 4,
+      "type": "even"
+    },
+    {
+      "circle_points": 8,
+      "s": 4,
+      "type": "deleted_odd"
+    },
+    {
+      "circle_points": 10,
+      "s": 5,
+      "type": "even"
+    },
+    {
+      "circle_points": 10,
+      "s": 5,
+      "type": "deleted_odd"
+    },
+    {
+      "circle_points": 12,
+      "s": 6,
+      "type": "even"
+    },
+    {
+      "circle_points": 12,
+      "s": 6,
+      "type": "deleted_odd"
+    },
+    {
+      "circle_points": 14,
+      "s": 7,
+      "type": "even"
+    },
+    {
+      "circle_points": 14,
+      "s": 7,
+      "type": "deleted_odd"
+    },
+    {
+      "circle_points": 16,
+      "s": 8,
+      "type": "even"
+    },
+    {
+      "circle_points": 16,
+      "s": 8,
+      "type": "deleted_odd"
+    },
+    {
+      "circle_points": 18,
+      "s": 9,
+      "type": "even"
+    },
+    {
+      "circle_points": 18,
+      "s": 9,
+      "type": "deleted_odd"
+    },
+    {
+      "circle_points": 20,
+      "s": 10,
+      "type": "even"
+    },
+    {
+      "circle_points": 20,
+      "s": 10,
+      "type": "deleted_odd"
+    },
+    {
+      "circle_points": 22,
+      "s": 11,
+      "type": "even"
+    },
+    {
+      "circle_points": 22,
+      "s": 11,
+      "type": "deleted_odd"
+    },
+    {
+      "circle_points": 24,
+      "s": 12,
+      "type": "even"
+    },
+    {
+      "circle_points": 24,
+      "s": 12,
+      "type": "deleted_odd"
+    }
+  ],
+  "cyclic_subsets": 64839,
+  "extremal_cyclic_subsets": 119,
+  "metric_models": [
+    {
+      "apices_per_base": 2,
+      "dimension": 1,
+      "distances": 1,
+      "edges_per_length": 6,
+      "points": 4
+    },
+    {
+      "apices_per_base": 2,
+      "dimension": 2,
+      "distances": 5,
+      "edges_per_length": 24,
+      "points": 16
+    },
+    {
+      "apices_per_base": 2,
+      "dimension": 3,
+      "distances": 21,
+      "edges_per_length": 96,
+      "points": 64
+    }
+  ],
+  "sharp_witnesses": [
+    {
+      "circle_points": 3,
+      "distances": 2,
+      "n": 4
+    },
+    {
+      "circle_points": 5,
+      "distances": 3,
+      "n": 6
+    },
+    {
+      "circle_points": 7,
+      "distances": 4,
+      "n": 8
+    },
+    {
+      "circle_points": 9,
+      "distances": 5,
+      "n": 10
+    },
+    {
+      "circle_points": 11,
+      "distances": 6,
+      "n": 12
+    },
+    {
+      "circle_points": 13,
+      "distances": 7,
+      "n": 14
+    },
+    {
+      "circle_points": 15,
+      "distances": 8,
+      "n": 16
+    },
+    {
+      "circle_points": 17,
+      "distances": 9,
+      "n": 18
+    },
+    {
+      "circle_points": 19,
+      "distances": 10,
+      "n": 20
+    },
+    {
+      "circle_points": 21,
+      "distances": 11,
+      "n": 22
+    },
+    {
+      "circle_points": 23,
+      "distances": 12,
+      "n": 24
+    },
+    {
+      "circle_points": 25,
+      "distances": 13,
+      "n": 26
+    }
+  ],
+  "symbolic_identities": 3
+}
