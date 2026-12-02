@@ -1,6 +1,6 @@
 # Circle saturation and a counting obstruction for planar distinct distances
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 This repository contains the LaTeX manuscript, exact JSON certificate, and standalone zero-dependency Python verification script (`verify.py`) on Szemerédi's general-position distinct-distance problem:
